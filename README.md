@@ -33,6 +33,21 @@ CSV Data → Gateway (Python) → Kafka → Spark Streaming → MongoDB → Dash
 
 ---
 
+## Health Status Determination
+
+Gateway classifies patients as **normal** or **emergency** based on metric thresholds:
+
+| Metric | Threshold | Status |
+|--------|-----------|--------|
+| Heart Rate | > 100 bpm | Emergency |
+| Systolic BP | > 140 mmHg | Emergency |
+| Diastolic BP | > 90 mmHg | Emergency |
+| Temperature | > 38.5°C | Emergency |
+
+If **any metric exceeds its threshold**, patient is routed to `patient-health-emergency` topic. Otherwise routed to `patient-health-normal`.
+
+---
+
 ## Folder Structure
 ```
 ├── Data/

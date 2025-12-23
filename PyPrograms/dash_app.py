@@ -127,7 +127,8 @@ def render_emergency_panel(emergency_docs):
             latest_by_patient[pid] = doc
 
     cards = []
-    for patient_id, doc in sorted(latest_by_patient.items()):
+    sorted_emergencies = sorted(latest_by_patient.items(), key=lambda x: x[1].get("timestamp", ""), reverse=True)
+    for patient_id, doc in sorted_emergencies:
         ts = doc.get("timestamp", "-")
         metrics = doc.get("metrics") or {}
         triggered = find_triggered_metrics(metrics)
@@ -176,15 +177,20 @@ def render_emergency_panel(emergency_docs):
     return html.Div(
         [
             html.Div("Emergency Patients", style={"fontWeight": 700, "color": "#0f172a", "marginBottom": "8px"}),
-            html.Div(cards, style={"display": "flex", "flexDirection": "column", "gap": "10px"}),
+            html.Div(
+                cards,
+                style={
+                    "display": "grid",
+                    "gridTemplateColumns": "repeat(auto-fill, minmax(240px, 1fr))",
+                    "gap": "12px",
+                },
+            ),
         ],
         style={
             "padding": "14px 16px",
             "borderRadius": "16px",
             "background": "#fff",
             "boxShadow": "0 10px 24px rgba(15,23,42,0.12)",
-            "position": "sticky",
-            "top": "12px",
         },
     )
 
